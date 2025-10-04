@@ -1,0 +1,4 @@
+project_id = "hciqbkbzcqvlpagdzbem"
+
+[functions.analyze-skills]
+verify_jwt = false
