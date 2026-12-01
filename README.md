@@ -1,73 +1,98 @@
-# Welcome to your Lovable project
+# AI Skill Gap Analyzer
 
-## Project info
+A role-oriented career analysis interface that compares a user's current skills with a target job role and turns the gap into a prioritized learning plan.
 
-**URL**: https://lovable.dev/projects/1f5b4969-6ecd-426a-a177-90b3f199b236
+The application collects two inputs — current skills and target role — then invokes a Supabase Edge Function named `analyze-skills`. The returned structured result is rendered as strengths, missing skills and a phased roadmap.
 
-## How can I edit this code?
+## Analysis output
 
-There are several ways of editing your application.
+- **Required skills** for the target role.
+- **Existing skills** that match the role.
+- **Missing skills**, each with a priority (`high`, `medium`, `low`) and estimated learning time.
+- **Learning roadmap** divided into phases, with duration, focus skills, descriptions and recommended resources.
+- **Summary** explaining the result.
 
-**Use Lovable**
+The interface is designed to make the output actionable: users can see what they already have, what is missing, what matters first and what to study next.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/1f5b4969-6ecd-426a-a177-90b3f199b236) and start prompting.
+## Request flow
 
-Changes made via Lovable will be committed automatically to this repo.
+```text
+Current skills + target role
+          |
+          v
+SkillAnalysisForm
+          |
+          v
+Supabase Edge Function: analyze-skills
+          |
+          v
+Structured analysis response
+          |
+          +--> Summary
+          +--> Existing skills
+          +--> Prioritized missing skills
+          +--> Phased learning roadmap
+```
 
-**Use your preferred IDE**
+The frontend handles loading state, errors and completion feedback. The analysis logic is delegated to the Supabase function rather than embedded in the React components.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Stack
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- React 18
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui + Radix UI
+- Supabase JavaScript client and Edge Functions
+- TanStack Query
+- React Hook Form / Zod dependencies
+- Sonner notifications
 
-Follow these steps:
+## Screenshots
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+The repository currently contains a hero background asset, but no dedicated application screenshots. Add a screenshot of the input form and a populated analysis result when available; the background artwork is not presented as a UI capture.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Run locally
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Requirements
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+- Node.js 18+
+- npm
+- Supabase project with the `analyze-skills` Edge Function deployed
+
+```bash
+git clone https://github.com/AzmatSiddiqui18/AI-Skill-Gap-Analyzer.git
+cd AI-Skill-Gap-Analyzer
+npm install
+```
+
+Configure the Supabase URL and public anon key in the project's local environment/client configuration. Keep service-role credentials and model-provider secrets inside the Edge Function's server-side environment.
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Important implementation boundary
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+The React application is the client interface. The quality, model/provider, prompt strategy and persistence behaviour depend on the deployed `analyze-skills` Edge Function. Review that function and its environment configuration before making claims about the underlying model or deploying the service for real users.
 
-**Use GitHub Codespaces**
+## Repository map
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```text
+src/
+├── components/
+│   ├── SkillAnalysisForm.tsx
+│   └── SkillGapResults.tsx
+├── pages/
+│   └── Index.tsx
+├── integrations/supabase/    # Supabase client
+└── App.tsx
 
-## What technologies are used for this project?
+supabase/
+└── functions/
+    └── analyze-skills/       # Server-side analysis function
+```
 
-This project is built with:
+## Engineering focus
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/1f5b4969-6ecd-426a-a177-90b3f199b236) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+The interesting part of this project is the contract between an unstructured user input and a structured, UI-ready response. It demonstrates a clean separation between input collection, remote analysis and result visualization.
