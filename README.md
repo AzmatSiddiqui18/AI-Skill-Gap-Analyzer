@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="./assets/ai-skill-gap-analyzer-banner.svg" alt="AI Skill Gap Analyzer project banner" width="100%"/>
+
+</div>
+
+<div align="center">
+
 # AI Skill Gap Analyzer
 
 **Turn a target role into a prioritized learning plan.**
