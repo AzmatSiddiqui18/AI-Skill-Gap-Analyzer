@@ -22,6 +22,12 @@
 - Calls the Supabase Edge Function **analyze-skills**.
 - Displays matched skills, prioritized gaps, estimated learning time and a phased roadmap.
 
+## In the browser
+
+![Skill analysis form](./screenshots/homepage.png)
+
+The capture shows the local form with safe sample text. Analysis itself requires the deployed Supabase Edge Function and was not submitted during this local preview.
+
 ## Flow
 
 ~~~text
